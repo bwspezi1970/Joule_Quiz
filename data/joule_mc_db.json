@@ -1,0 +1,860 @@
+{
+  "schema_version": 1,
+  "description": "Freigegebene Multiple-Choice-Fragen (Agent2_Prüfung) zur SAP-Joule-Zertifizierung",
+  "updated": "2026-12-01T18:48",
+  "source_files": [
+    "2026_12_01_18_48_Joule_MC_approved.txt"
+  ],
+  "chapters": [
+    "SAP Business AI Platform",
+    "Introducing Joule Studio",
+    "Building Solutions with Joule Studio",
+    "Creating an AI Agent with Joule Studio",
+    "Understanding SAP-Delivered Agent Extensions",
+    "Extending a Standard Agent Using Joule Studio",
+    "Creating n8n Workflows in Joule Studio",
+    "Exploring the Govern Pillar of SAP Business AI Platform",
+    "Enabling Interoperability for AI Agents",
+    "Managing AI Agents using AI Agent Hub"
+  ],
+  "question_count": 27,
+  "questions": [
+    {
+      "id": "1d26a75483fe",
+      "chapter": "SAP Business AI Platform",
+      "question": "Which components belong to the Creation pillar of the SAP Business AI Platform?",
+      "answers": [
+        {
+          "text": "SAP Integration Suite",
+          "correct": true
+        },
+        {
+          "text": "Joule Studio",
+          "correct": true
+        },
+        {
+          "text": "SAP AI Launchpad",
+          "correct": false
+        },
+        {
+          "text": "Business Data Fabric",
+          "correct": false
+        },
+        {
+          "text": "SAP Signavio",
+          "correct": false
+        }
+      ],
+      "correct_count": 2,
+      "source_file": "2026_12_01_18_48_Joule_MC_approved.txt",
+      "first_approved": "2026-12-01T18:48",
+      "last_approved": "2026-12-01T18:48"
+    },
+    {
+      "id": "374c26375c95",
+      "chapter": "SAP Business AI Platform",
+      "question": "Which statements about the Context and Analysis pillar are correct?",
+      "answers": [
+        {
+          "text": "It unifies SAP and third-party data so that models can reason accurately about business processes.",
+          "correct": true
+        },
+        {
+          "text": "It is powered by SAP Datasphere.",
+          "correct": true
+        },
+        {
+          "text": "It is implemented through SAP AI Core.",
+          "correct": false
+        },
+        {
+          "text": "It translates A2A and MCP requests into internal SAP agent APIs.",
+          "correct": false
+        },
+        {
+          "text": "It provides the infrastructure for managing the AI lifecycle.",
+          "correct": false
+        }
+      ],
+      "correct_count": 2,
+      "source_file": "2026_12_01_18_48_Joule_MC_approved.txt",
+      "first_approved": "2026-12-01T18:48",
+      "last_approved": "2026-12-01T18:48"
+    },
+    {
+      "id": "cfba8e23023e",
+      "chapter": "SAP Business AI Platform",
+      "question": "Which statements describe the scope of the SAP Business AI Platform?",
+      "answers": [
+        {
+          "text": "Its Governance pillar consists of SAP LeanIX and SAP Signavio.",
+          "correct": false
+        },
+        {
+          "text": "It supports AI embedded in SAP applications such as SAP S/4HANA or SAP SuccessFactors.",
+          "correct": true
+        },
+        {
+          "text": "It applies only to non-SAP applications.",
+          "correct": false
+        },
+        {
+          "text": "It supports custom AI agents built by the customer.",
+          "correct": true
+        },
+        {
+          "text": "It is limited to a single large language model.",
+          "correct": false
+        }
+      ],
+      "correct_count": 2,
+      "source_file": "2026_12_01_18_48_Joule_MC_approved.txt",
+      "first_approved": "2026-12-01T18:48",
+      "last_approved": "2026-12-01T18:48"
+    },
+    {
+      "id": "326674e38259",
+      "chapter": "Introducing Joule Studio",
+      "question": "Which of the following are principles of trusted agentic solutions?",
+      "answers": [
+        {
+          "text": "Clean Core",
+          "correct": false
+        },
+        {
+          "text": "Context",
+          "correct": true
+        },
+        {
+          "text": "Open and Enterprise Grade",
+          "correct": true
+        },
+        {
+          "text": "Quick Create",
+          "correct": false
+        },
+        {
+          "text": "Agent Mining",
+          "correct": false
+        }
+      ],
+      "correct_count": 2,
+      "source_file": "2026_12_01_18_48_Joule_MC_approved.txt",
+      "first_approved": "2026-12-01T18:48",
+      "last_approved": "2026-12-01T18:48"
+    },
+    {
+      "id": "9a779ee6792c",
+      "chapter": "Introducing Joule Studio",
+      "question": "Which sources provide business context in Joule Studio?",
+      "answers": [
+        {
+          "text": "SAP AI Launchpad provides landscape insight.",
+          "correct": false
+        },
+        {
+          "text": "SAP LeanIX provides landscape insight into applications and dependencies.",
+          "correct": true
+        },
+        {
+          "text": "SAP Signavio provides process insight such as bottlenecks and improvement opportunities.",
+          "correct": true
+        },
+        {
+          "text": "SAP SuccessFactors provides application context through SAP domain models.",
+          "correct": false
+        },
+        {
+          "text": "n8n provides process intelligence.",
+          "correct": false
+        }
+      ],
+      "correct_count": 2,
+      "source_file": "2026_12_01_18_48_Joule_MC_approved.txt",
+      "first_approved": "2026-12-01T18:48",
+      "last_approved": "2026-12-01T18:48"
+    },
+    {
+      "id": "a79b72e88e61",
+      "chapter": "Introducing Joule Studio",
+      "question": "Which statements about the Joule ecosystem are correct?",
+      "answers": [
+        {
+          "text": "Joule Agents are the user-facing workspace for business users.",
+          "correct": false
+        },
+        {
+          "text": "Joule Assistants are the development environment for developers.",
+          "correct": false
+        },
+        {
+          "text": "Joule Studio is used to create custom agents and extend SAP-delivered agents.",
+          "correct": true
+        },
+        {
+          "text": "Joule Work is the workspace where business users interact with AI in natural language.",
+          "correct": true
+        },
+        {
+          "text": "Joule Studio is SAP's enterprise architecture platform.",
+          "correct": false
+        }
+      ],
+      "correct_count": 2,
+      "source_file": "2026_12_01_18_48_Joule_MC_approved.txt",
+      "first_approved": "2026-12-01T18:48",
+      "last_approved": "2026-12-01T18:48"
+    },
+    {
+      "id": "2849efc55854",
+      "chapter": "Building Solutions with Joule Studio",
+      "question": "Which statements about Quick Create are correct?",
+      "answers": [
+        {
+          "text": "It is only available for n8n workflows.",
+          "correct": false
+        },
+        {
+          "text": "It deploys the solution to production without generating requirements.",
+          "correct": false
+        },
+        {
+          "text": "It skips the initial clarification questions.",
+          "correct": true
+        },
+        {
+          "text": "It asks targeted questions to refine the intent.",
+          "correct": false
+        },
+        {
+          "text": "It suits scenarios where the outcome, expected behavior and constraints are well understood.",
+          "correct": true
+        }
+      ],
+      "correct_count": 2,
+      "source_file": "2026_12_01_18_48_Joule_MC_approved.txt",
+      "first_approved": "2026-12-01T18:48",
+      "last_approved": "2026-12-01T18:48"
+    },
+    {
+      "id": "b2be6f977941",
+      "chapter": "Building Solutions with Joule Studio",
+      "question": "Which statements about the path from business intent to implementation are correct?",
+      "answers": [
+        {
+          "text": "Testing takes place only after the solution is live.",
+          "correct": false
+        },
+        {
+          "text": "Business users access the deployed solution through SAP AI Launchpad.",
+          "correct": false
+        },
+        {
+          "text": "The PRD is reviewed and refined before the technical specification is generated.",
+          "correct": true
+        },
+        {
+          "text": "The finished solution is deployed to the SAP-managed runtime.",
+          "correct": true
+        },
+        {
+          "text": "Developers create the technical specification before the business intent is captured.",
+          "correct": false
+        }
+      ],
+      "correct_count": 2,
+      "source_file": "2026_12_01_18_48_Joule_MC_approved.txt",
+      "first_approved": "2026-12-01T18:48",
+      "last_approved": "2026-12-01T18:48"
+    },
+    {
+      "id": "b3bc6988fe64",
+      "chapter": "Building Solutions with Joule Studio",
+      "question": "Which technologies does Joule Studio use to connect to enterprise services and context?",
+      "answers": [
+        {
+          "text": "Model Context Protocol (MCP)",
+          "correct": true
+        },
+        {
+          "text": "SAP for Me",
+          "correct": false
+        },
+        {
+          "text": "Agent-to-agent (A2A) communication",
+          "correct": true
+        },
+        {
+          "text": "SAP Cloud ALM",
+          "correct": false
+        },
+        {
+          "text": "Agent-to-Orchestrator (A2O) pattern",
+          "correct": false
+        }
+      ],
+      "correct_count": 2,
+      "source_file": "2026_12_01_18_48_Joule_MC_approved.txt",
+      "first_approved": "2026-12-01T18:48",
+      "last_approved": "2026-12-01T18:48"
+    },
+    {
+      "id": "b70fbdbdc0c7",
+      "chapter": "Creating an AI Agent with Joule Studio",
+      "question": "Which activities belong to the testing and evaluation phase?",
+      "answers": [
+        {
+          "text": "Agent evaluation of the quality and appropriateness of the agent's behavior",
+          "correct": true
+        },
+        {
+          "text": "End-to-end validation of the full execution flow, including tools and services",
+          "correct": true
+        },
+        {
+          "text": "Undeploying extensions that are no longer needed",
+          "correct": false
+        },
+        {
+          "text": "Only checking that the generated code runs",
+          "correct": false
+        },
+        {
+          "text": "Mapping agents to business capabilities to find automation gaps",
+          "correct": false
+        }
+      ],
+      "correct_count": 2,
+      "source_file": "2026_12_01_18_48_Joule_MC_approved.txt",
+      "first_approved": "2026-12-01T18:48",
+      "last_approved": "2026-12-01T18:48"
+    },
+    {
+      "id": "4920d9342008",
+      "chapter": "Creating an AI Agent with Joule Studio",
+      "question": "Which statements about deployment and operations are correct?",
+      "answers": [
+        {
+          "text": "SAP AI Agent Hub is the central capability for discovering and governing agents.",
+          "correct": true
+        },
+        {
+          "text": "Deployment takes place before the testing phase.",
+          "correct": false
+        },
+        {
+          "text": "Lifecycle management ends once the agent is deployed.",
+          "correct": false
+        },
+        {
+          "text": "Observability includes tracing, metrics and logging.",
+          "correct": true
+        },
+        {
+          "text": "Agents are deployed to customer-managed on-premise servers by default.",
+          "correct": false
+        }
+      ],
+      "correct_count": 2,
+      "source_file": "2026_12_01_18_48_Joule_MC_approved.txt",
+      "first_approved": "2026-12-01T18:48",
+      "last_approved": "2026-12-01T18:48"
+    },
+    {
+      "id": "8ec925b96821",
+      "chapter": "Creating an AI Agent with Joule Studio",
+      "question": "Which statements about the business intent are correct?",
+      "answers": [
+        {
+          "text": "It is identical to the system prompt of the agent.",
+          "correct": false
+        },
+        {
+          "text": "It describes what the agent should accomplish, not how to build it.",
+          "correct": true
+        },
+        {
+          "text": "A strong intent names the problem, the beneficiaries and the expected business value.",
+          "correct": true
+        },
+        {
+          "text": "It is generated by the agent after deployment.",
+          "correct": false
+        },
+        {
+          "text": "It must contain the technical integration points of the agent.",
+          "correct": false
+        }
+      ],
+      "correct_count": 2,
+      "source_file": "2026_12_01_18_48_Joule_MC_approved.txt",
+      "first_approved": "2026-12-01T18:48",
+      "last_approved": "2026-12-01T18:48"
+    },
+    {
+      "id": "aa351f976aab",
+      "chapter": "Understanding SAP-Delivered Agent Extensions",
+      "question": "Which of the following are extension points of SAP-delivered agents?",
+      "answers": [
+        {
+          "text": "Parts",
+          "correct": false
+        },
+        {
+          "text": "Agent Cards",
+          "correct": false
+        },
+        {
+          "text": "Hooks",
+          "correct": true
+        },
+        {
+          "text": "System prompt temperature",
+          "correct": false
+        },
+        {
+          "text": "Instructions",
+          "correct": true
+        }
+      ],
+      "correct_count": 2,
+      "source_file": "2026_12_01_18_48_Joule_MC_approved.txt",
+      "first_approved": "2026-12-01T18:48",
+      "last_approved": "2026-12-01T18:48"
+    },
+    {
+      "id": "578006d4f9ab",
+      "chapter": "Understanding SAP-Delivered Agent Extensions",
+      "question": "Which statements about agent extensions are correct?",
+      "answers": [
+        {
+          "text": "Every SAP-delivered agent supports all extension points.",
+          "correct": false
+        },
+        {
+          "text": "Extensions can only be used through the command line interface.",
+          "correct": false
+        },
+        {
+          "text": "Extensions are created as separate artifacts.",
+          "correct": true
+        },
+        {
+          "text": "The source code of the standard agent remains unchanged and is not exposed to the extension developer.",
+          "correct": true
+        },
+        {
+          "text": "Extensions modify the source code of the standard agent directly.",
+          "correct": false
+        }
+      ],
+      "correct_count": 2,
+      "source_file": "2026_12_01_18_48_Joule_MC_approved.txt",
+      "first_approved": "2026-12-01T18:48",
+      "last_approved": "2026-12-01T18:48"
+    },
+    {
+      "id": "96f24e173bde",
+      "chapter": "Extending a Standard Agent Using Joule Studio",
+      "question": "Which artifacts were generated for the Sourcing Negotiation Agent extension in the example?",
+      "answers": [
+        {
+          "text": "An Agent Card in JSON format",
+          "correct": false
+        },
+        {
+          "text": "A pre-hook that rewrites the source code of the standard agent",
+          "correct": false
+        },
+        {
+          "text": "A data product",
+          "correct": false
+        },
+        {
+          "text": "A solution.yaml file",
+          "correct": true
+        },
+        {
+          "text": "A post-hook workflow that adds the executive summary to the agent output",
+          "correct": true
+        }
+      ],
+      "correct_count": 2,
+      "source_file": "2026_12_01_18_48_Joule_MC_approved.txt",
+      "first_approved": "2026-12-01T18:48",
+      "last_approved": "2026-12-01T18:48"
+    },
+    {
+      "id": "11524a7dd25f",
+      "chapter": "Extending a Standard Agent Using Joule Studio",
+      "question": "Which statements about the Agent Catalog are correct?",
+      "answers": [
+        {
+          "text": "It contains only third-party agents.",
+          "correct": false
+        },
+        {
+          "text": "It shows each agent's description and supported extension points.",
+          "correct": true
+        },
+        {
+          "text": "It lists SAP-delivered agents that are available for extension.",
+          "correct": true
+        },
+        {
+          "text": "It is the AI Registry of SAP AI Agent Hub.",
+          "correct": false
+        },
+        {
+          "text": "It is used to set the LLM temperature.",
+          "correct": false
+        }
+      ],
+      "correct_count": 2,
+      "source_file": "2026_12_01_18_48_Joule_MC_approved.txt",
+      "first_approved": "2026-12-01T18:48",
+      "last_approved": "2026-12-01T18:48"
+    },
+    {
+      "id": "2a419f5312bc",
+      "chapter": "Creating n8n Workflows in Joule Studio",
+      "question": "Which statements about testing and deploying n8n workflows are correct?",
+      "answers": [
+        {
+          "text": "n8n workflows cannot contain error handling.",
+          "correct": false
+        },
+        {
+          "text": "Deployment requires selecting a target environment.",
+          "correct": true
+        },
+        {
+          "text": "Quick Create skips the testing stage.",
+          "correct": false
+        },
+        {
+          "text": "Automated tests check structure, server availability and agent logic.",
+          "correct": true
+        },
+        {
+          "text": "Tests can only be run in the production environment.",
+          "correct": false
+        }
+      ],
+      "correct_count": 2,
+      "source_file": "2026_12_01_18_48_Joule_MC_approved.txt",
+      "first_approved": "2026-12-01T18:48",
+      "last_approved": "2026-12-01T18:48"
+    },
+    {
+      "id": "ac25da9dbdbd",
+      "chapter": "Creating n8n Workflows in Joule Studio",
+      "question": "Which statements about the Idea Board are correct?",
+      "answers": [
+        {
+          "text": "It acts as a protocol adapter for A2A and MCP.",
+          "correct": false
+        },
+        {
+          "text": "It shows the generated intent, PRD and specification.",
+          "correct": true
+        },
+        {
+          "text": "It is the canvas on which nodes are connected visually.",
+          "correct": false
+        },
+        {
+          "text": "It manages the end-to-end lifecycle of a workflow from intent to deployment.",
+          "correct": true
+        },
+        {
+          "text": "It is the executive dashboard that shows ROI and adoption.",
+          "correct": false
+        }
+      ],
+      "correct_count": 2,
+      "source_file": "2026_12_01_18_48_Joule_MC_approved.txt",
+      "first_approved": "2026-12-01T18:48",
+      "last_approved": "2026-12-01T18:48"
+    },
+    {
+      "id": "06b62f1e006e",
+      "chapter": "Creating n8n Workflows in Joule Studio",
+      "question": "Which statements about the solution configuration of an n8n workflow are correct?",
+      "answers": [
+        {
+          "text": "The system prompt defines the role and behavior of the AI agent.",
+          "correct": true
+        },
+        {
+          "text": "The system prompt is generated by Agent Mining.",
+          "correct": false
+        },
+        {
+          "text": "The temperature parameter defines the target environment for deployment.",
+          "correct": false
+        },
+        {
+          "text": "The LLM can only be selected after deployment.",
+          "correct": false
+        },
+        {
+          "text": "The temperature parameter controls the creativity of the model.",
+          "correct": true
+        }
+      ],
+      "correct_count": 2,
+      "source_file": "2026_12_01_18_48_Joule_MC_approved.txt",
+      "first_approved": "2026-12-01T18:48",
+      "last_approved": "2026-12-01T18:48"
+    },
+    {
+      "id": "935420fc260d",
+      "chapter": "Exploring the Govern Pillar of SAP Business AI Platform",
+      "question": "Which are core components of the Govern pillar?",
+      "answers": [
+        {
+          "text": "SAP Integration Suite",
+          "correct": false
+        },
+        {
+          "text": "SAP Cloud Identity Services",
+          "correct": true
+        },
+        {
+          "text": "n8n",
+          "correct": false
+        },
+        {
+          "text": "SAP AI Agent Hub",
+          "correct": true
+        },
+        {
+          "text": "SAP Datasphere",
+          "correct": false
+        }
+      ],
+      "correct_count": 2,
+      "source_file": "2026_12_01_18_48_Joule_MC_approved.txt",
+      "first_approved": "2026-12-01T18:48",
+      "last_approved": "2026-12-01T18:48"
+    },
+    {
+      "id": "5397e5b74c06",
+      "chapter": "Exploring the Govern Pillar of SAP Business AI Platform",
+      "question": "Which capabilities does the Joule Studio Runtime provide?",
+      "answers": [
+        {
+          "text": "Value realization through process analysis",
+          "correct": false
+        },
+        {
+          "text": "Auto-scaling with dynamic resource allocation",
+          "correct": true
+        },
+        {
+          "text": "Lifecycle management including versioning and rollback",
+          "correct": true
+        },
+        {
+          "text": "Publishing Agent Cards for capability discovery",
+          "correct": false
+        },
+        {
+          "text": "Mapping agents to business units and roles via SAP SuccessFactors",
+          "correct": false
+        }
+      ],
+      "correct_count": 2,
+      "source_file": "2026_12_01_18_48_Joule_MC_approved.txt",
+      "first_approved": "2026-12-01T18:48",
+      "last_approved": "2026-12-01T18:48"
+    },
+    {
+      "id": "f17e502de82e",
+      "chapter": "Exploring the Govern Pillar of SAP Business AI Platform",
+      "question": "Which features belong to SAP AI Agent Hub?",
+      "answers": [
+        {
+          "text": "Agent Mining to verify that agents follow their intended execution path",
+          "correct": true
+        },
+        {
+          "text": "Generation of PRDs from business intent",
+          "correct": false
+        },
+        {
+          "text": "An AI Registry with an inventory of agents, LLMs and MCP servers",
+          "correct": true
+        },
+        {
+          "text": "Container-based managed execution with auto-scaling",
+          "correct": false
+        },
+        {
+          "text": "Discovery limited to agents built by SAP",
+          "correct": false
+        }
+      ],
+      "correct_count": 2,
+      "source_file": "2026_12_01_18_48_Joule_MC_approved.txt",
+      "first_approved": "2026-12-01T18:48",
+      "last_approved": "2026-12-01T18:48"
+    },
+    {
+      "id": "91dc44489059",
+      "chapter": "Enabling Interoperability for AI Agents",
+      "question": "How does SAP handle agent-to-agent communication?",
+      "answers": [
+        {
+          "text": "Within SAP's architecture, A2A is primarily used for inbound communication.",
+          "correct": false
+        },
+        {
+          "text": "Inbound A2A requests are routed through Joule via the Agent Hub.",
+          "correct": true
+        },
+        {
+          "text": "External agents call SAP agents directly through MCP.",
+          "correct": false
+        },
+        {
+          "text": "The Agent Hub replaces Joule as the orchestrator.",
+          "correct": false
+        },
+        {
+          "text": "SAP agents are never exposed directly to external agents.",
+          "correct": true
+        }
+      ],
+      "correct_count": 2,
+      "source_file": "2026_12_01_18_48_Joule_MC_approved.txt",
+      "first_approved": "2026-12-01T18:48",
+      "last_approved": "2026-12-01T18:48"
+    },
+    {
+      "id": "101acaa7b497",
+      "chapter": "Enabling Interoperability for AI Agents",
+      "question": "Which statements about the mechanics of A2A are correct?",
+      "answers": [
+        {
+          "text": "Agents advertise their capabilities in a JSON document called an Agent Card.",
+          "correct": true
+        },
+        {
+          "text": "Capability discovery is based on the solution.yaml file.",
+          "correct": false
+        },
+        {
+          "text": "The output of a task is called an artifact.",
+          "correct": true
+        },
+        {
+          "text": "The client agent performs the work while the remote agent formulates the task.",
+          "correct": false
+        },
+        {
+          "text": "Messages are made up of hooks that run before and after execution.",
+          "correct": false
+        }
+      ],
+      "correct_count": 2,
+      "source_file": "2026_12_01_18_48_Joule_MC_approved.txt",
+      "first_approved": "2026-12-01T18:48",
+      "last_approved": "2026-12-01T18:48"
+    },
+    {
+      "id": "a0406fc467d7",
+      "chapter": "Enabling Interoperability for AI Agents",
+      "question": "Which statements about the origin and purpose of A2A and MCP are correct?",
+      "answers": [
+        {
+          "text": "MCP was developed by SAP for messaging between agents.",
+          "correct": false
+        },
+        {
+          "text": "A2A was developed by Google Cloud in partnership with SAP.",
+          "correct": true
+        },
+        {
+          "text": "A2O is an open protocol published by Google Cloud.",
+          "correct": false
+        },
+        {
+          "text": "A2A gives a single agent structured access to tools and data.",
+          "correct": false
+        },
+        {
+          "text": "MCP was developed by Anthropic.",
+          "correct": true
+        }
+      ],
+      "correct_count": 2,
+      "source_file": "2026_12_01_18_48_Joule_MC_approved.txt",
+      "first_approved": "2026-12-01T18:48",
+      "last_approved": "2026-12-01T18:48"
+    },
+    {
+      "id": "92511714e5bc",
+      "chapter": "Managing AI Agents using AI Agent Hub",
+      "question": "How do other SAP solutions support AI Agent Hub?",
+      "answers": [
+        {
+          "text": "SAP Signavio recommends agents for specific business processes.",
+          "correct": true
+        },
+        {
+          "text": "SAP Datasphere generates the executive dashboard.",
+          "correct": false
+        },
+        {
+          "text": "SAP SuccessFactors provides landscape insight into applications.",
+          "correct": false
+        },
+        {
+          "text": "SAP Signavio executes agents in containers.",
+          "correct": false
+        },
+        {
+          "text": "SAP SuccessFactors assesses how agents affect workforce skills.",
+          "correct": true
+        }
+      ],
+      "correct_count": 2,
+      "source_file": "2026_12_01_18_48_Joule_MC_approved.txt",
+      "first_approved": "2026-12-01T18:48",
+      "last_approved": "2026-12-01T18:48"
+    },
+    {
+      "id": "68e376c92c30",
+      "chapter": "Managing AI Agents using AI Agent Hub",
+      "question": "Which statements about AI Agent Hub are correct?",
+      "answers": [
+        {
+          "text": "It is part of SAP Signavio.",
+          "correct": false
+        },
+        {
+          "text": "It manages only SAP-delivered agents.",
+          "correct": false
+        },
+        {
+          "text": "It is the system of record for agents from SAP, in-house development and third parties.",
+          "correct": true
+        },
+        {
+          "text": "It is part of SAP LeanIX.",
+          "correct": true
+        },
+        {
+          "text": "It is the runtime environment in which agents are executed.",
+          "correct": false
+        }
+      ],
+      "correct_count": 2,
+      "source_file": "2026_12_01_18_48_Joule_MC_approved.txt",
+      "first_approved": "2026-12-01T18:48",
+      "last_approved": "2026-12-01T18:48"
+    }
+  ]
+}

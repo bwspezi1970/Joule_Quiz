@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joule Quiz – SAP Joule Zertifizierung</title>
+<meta name="theme-color" content="#0a4f8f">
+<style>
+  :root {
+    --blue: #0a4f8f; --blue-l: #e6f0fa; --ok: #1e7d32; --ok-l: #e8f5e9;
+    --bad: #c62828; --bad-l: #fdecea; --miss: #b26a00; --miss-l: #fff4e0;
+    --text: #1b1b1b; --muted: #5f6368; --line: #d7dde4; --bg: #f6f8fa; --card: #fff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --blue:#7fb6ee; --blue-l:#1c2a3a; --ok:#81c784; --ok-l:#1d2e1f; --bad:#ef9a9a; --bad-l:#3a1f1f;
+            --miss:#ffcc80; --miss-l:#3a2e1a; --text:#e8eaed; --muted:#a0a6ad; --line:#3a4048; --bg:#14171b; --card:#1d2126; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--text);
+         line-height:1.45; -webkit-text-size-adjust:100%; }
+  header { background:var(--blue); color:#fff; padding:14px 16px; }
+  @media (prefers-color-scheme: dark) { header { background:#0d2a47; } }
+  header h1 { margin:0; font-size:1.15rem; }
+  header p { margin:2px 0 0; font-size:.8rem; opacity:.85; }
+  main { max-width:720px; margin:0 auto; padding:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; margin-bottom:14px; }
+  h2 { font-size:1.05rem; margin:0 0 10px; }
+  label.row { display:flex; gap:10px; align-items:center; margin:10px 0; }
+  select, button { font:inherit; }
+  select { width:100%; padding:10px; border-radius:8px; border:1px solid var(--line); background:var(--card); color:var(--text); }
+  .btn { display:inline-block; border:0; border-radius:10px; padding:12px 18px; background:var(--blue); color:#fff; font-weight:600;
+         cursor:pointer; min-height:46px; }
+  @media (prefers-color-scheme: dark) { .btn { color:#0d1117; } }
+  .btn.sec { background:transparent; color:var(--blue); border:1.5px solid var(--blue); }
+  .btn:disabled { opacity:.45; cursor:default; }
+  .btns { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+  .meta { display:flex; justify-content:space-between; font-size:.8rem; color:var(--muted); margin-bottom:8px; gap:8px; }
+  .bar { height:6px; background:var(--line); border-radius:3px; overflow:hidden; margin-bottom:14px; }
+  .bar > div { height:100%; background:var(--blue); width:0; transition:width .2s; }
+  .q { font-size:1.05rem; font-weight:600; margin:0 0 6px; }
+  .hint { font-size:.85rem; color:var(--muted); margin:0 0 12px; font-style:italic; }
+  .opt { display:flex; gap:12px; align-items:flex-start; border:1.5px solid var(--line); border-radius:10px; padding:12px; margin:8px 0;
+         cursor:pointer; background:var(--card); }
+  .opt input { width:22px; height:22px; margin:1px 0 0; flex:none; accent-color:var(--blue); }
+  .opt .t { flex:1; }
+  .opt .tag { font-size:.75rem; font-weight:700; margin-top:4px; display:none; }
+  .opt.sel { border-color:var(--blue); background:var(--blue-l); }
+  .checked .opt { cursor:default; }
+  .checked .opt.right { border-color:var(--ok); background:var(--ok-l); }
+  .checked .opt.wrong { border-color:var(--bad); background:var(--bad-l); }
+  .checked .opt.missed { border-color:var(--miss); background:var(--miss-l); border-style:dashed; }
+  .checked .opt .tag { display:block; }
+  .right .tag { color:var(--ok); } .wrong .tag { color:var(--bad); } .missed .tag { color:var(--miss); } .neutral .tag { color:var(--muted); }
+  .verdict { font-weight:700; margin-top:12px; padding:10px 12px; border-radius:8px; }
+  .verdict.ok { background:var(--ok-l); color:var(--ok); } .verdict.bad { background:var(--bad-l); color:var(--bad); }
+  .big { font-size:2rem; font-weight:800; color:var(--blue); margin:4px 0; }
+  .muted { color:var(--muted); font-size:.85rem; }
+  ul.list { padding-left:18px; } ul.list li { margin:6px 0; }
+  table { width:100%; border-collapse:collapse; font-size:.85rem; }
+  td, th { text-align:left; padding:6px 4px; border-bottom:1px solid var(--line); }
+  td.n { text-align:right; white-space:nowrap; }
+  .err { color:var(--bad); }
+  .hidden { display:none !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Joule Quiz</h1>
+  <p>Multiple-Choice-Übung zur SAP-Joule-Zertifizierung</p>
+</header>
+<main>
+  <!-- Start -->
+  <section id="start" class="card">
+    <h2>Quiz einrichten</h2>
+    <p id="dbinfo" class="muted">Fragen werden geladen …</p>
+    <label for="chapter" class="muted">Kapitel</label>
+    <select id="chapter"><option value="">Alle Kapitel</option></select>
+    <label class="row"><input type="checkbox" id="shuffleQ" checked> Fragen in zufälliger Reihenfolge</label>
+    <label class="row"><input type="checkbox" id="showCount" checked> Anzahl richtiger Antworten anzeigen (wie in der SAP-Prüfung)</label>
+    <label class="row"><input type="checkbox" id="onlyWeak"> Nur Fragen, die ich noch nicht sicher beherrsche</label>
+    <div class="btns"><button class="btn" id="go" disabled>Quiz starten</button></div>
+  </section>
+
+  <section id="stats" class="card hidden">
+    <h2>Mein Fortschritt (dieser Browser)</h2>
+    <table id="statsTable"></table>
+    <div class="btns"><button class="btn sec" id="reset">Fortschritt zurücksetzen</button></div>
+  </section>
+
+  <!-- Frage -->
+  <section id="quiz" class="card hidden">
+    <div class="meta"><span id="pos"></span><span id="chap"></span></div>
+    <div class="bar"><div id="barFill"></div></div>
+    <p class="q" id="qText"></p>
+    <p class="hint" id="qHint"></p>
+    <div id="opts"></div>
+    <div id="verdict" class="verdict hidden"></div>
+    <div class="btns">
+      <button class="btn" id="check" disabled>Prüfen</button>
+      <button class="btn hidden" id="next">Weiter</button>
+      <button class="btn sec" id="quit">Beenden</button>
+    </div>
+  </section>
+
+  <!-- Ergebnis -->
+  <section id="result" class="card hidden">
+    <h2>Ergebnis</h2>
+    <div class="big" id="score"></div>
+    <p class="muted" id="scoreTxt"></p>
+    <div id="wrongBox"></div>
+    <div class="btns">
+      <button class="btn" id="retryWrong">Falsche wiederholen</button>
+      <button class="btn sec" id="home">Zur Startseite</button>
+    </div>
+  </section>
+
+  <p class="muted">Antworten werden bei jeder Anzeige neu gemischt. Eigene Fragen auf Basis von SAP-Learning-Lektionen –
+     kein offizielles SAP-Material. Datenquelle: <a href="data/joule_mc_db.json">data/joule_mc_db.json</a></p>
+</main>
+
+<script>
+const DB_URLS = ["data/joule_mc_db.json",
+                 "https://raw.githubusercontent.com/bwspezi1970/Joule_Quiz/main/data/joule_mc_db.json"];
+const STORE_KEY = "jouleQuizStats.v1";
+const $ = id => document.getElementById(id);
+
+let DB = null, deck = [], idx = 0, current = null, wrongIds = [], correctN = 0;
+
+// ---------- Zufall (Fisher-Yates mit crypto) ----------
+function rand(n) {
+  if (window.crypto && crypto.getRandomValues) {
+    const a = new Uint32Array(1), lim = Math.floor(0x100000000 / n) * n;
+    do { crypto.getRandomValues(a); } while (a[0] >= lim);
+    return a[0] % n;
+  }
+  return Math.floor(Math.random() * n);
+}
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = rand(i + 1); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+
+// ---------- Fortschritt (localStorage, optional) ----------
+function loadStats() { try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch (e) { return {}; } }
+function saveStats(s) { try { localStorage.setItem(STORE_KEY, JSON.stringify(s)); } catch (e) {} }
+function record(id, ok) {
+  const s = loadStats(); const e = s[id] || { tries: 0, ok: 0, streak: 0 };
+  e.tries++; if (ok) { e.ok++; e.streak++; } else { e.streak = 0; }
+  s[id] = e; saveStats(s);
+}
+const mastered = (s, id) => s[id] && s[id].streak >= 2;
+
+function renderStats() {
+  const s = loadStats();
+  if (!DB || !Object.keys(s).length) { $("stats").classList.add("hidden"); return; }
+  let rows = "<tr><th>Kapitel</th><th class='n'>beantwortet</th><th class='n'>sicher</th></tr>";
+  for (const ch of DB.chapters) {
+    const qs = DB.questions.filter(q => q.chapter === ch);
+    const seen = qs.filter(q => s[q.id]).length, ms = qs.filter(q => mastered(s, q.id)).length;
+    rows += `<tr><td>${esc(ch)}</td><td class="n">${seen}/${qs.length}</td><td class="n">${ms}/${qs.length}</td></tr>`;
+  }
+  $("statsTable").innerHTML = rows + "<tr><td colspan=3 class='muted'>„sicher“ = zweimal in Folge richtig</td></tr>";
+  $("stats").classList.remove("hidden");
+}
+
+function esc(t) { return String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+function show(id) { for (const s of ["start", "quiz", "result"]) $(s).classList.toggle("hidden", s !== id);
+                    $("stats").classList.toggle("hidden", id !== "start" || !Object.keys(loadStats()).length); window.scrollTo(0, 0); }
+
+// ---------- Laden ----------
+async function load() {
+  for (const url of DB_URLS) {
+    try {
+      const r = await fetch(url + "?t=" + Date.now(), { cache: "no-store" });
+      if (!r.ok) continue;
+      const db = await r.json();
+      if (!Array.isArray(db.questions)) continue;
+      return db;
+    } catch (e) {}
+  }
+  throw new Error("Fragendatenbank konnte nicht geladen werden.");
+}
+
+load().then(db => {
+  DB = db;
+  for (const ch of DB.chapters) {
+    const n = DB.questions.filter(q => q.chapter === ch).length;
+    $("chapter").insertAdjacentHTML("beforeend", `<option value="${esc(ch)}">${esc(ch)} (${n})</option>`);
+  }
+  const upd = DB.updated ? new Date(DB.updated).toLocaleString("de-DE", { dateStyle: "medium", timeStyle: "short" }) : "–";
+  $("dbinfo").textContent = `${DB.question_count} geprüfte Fragen in ${DB.chapters.length} Kapiteln · Stand ${upd}`;
+  $("go").disabled = false;
+  renderStats();
+}).catch(e => { $("dbinfo").innerHTML = `<span class="err">${esc(e.message)}</span>`; });
+
+// ---------- Ablauf ----------
+function start(ids) {
+  let qs = DB.questions;
+  if (ids) qs = qs.filter(q => ids.includes(q.id));
+  else {
+    const ch = $("chapter").value; if (ch) qs = qs.filter(q => q.chapter === ch);
+    if ($("onlyWeak").checked) { const s = loadStats(); qs = qs.filter(q => !mastered(s, q.id)); }
+  }
+  if (!qs.length) { alertBox("Keine passenden Fragen – alle schon sicher beherrscht? 🎉"); return; }
+  deck = $("shuffleQ").checked ? shuffle(qs) : qs.slice();
+  idx = 0; wrongIds = []; correctN = 0;
+  show("quiz"); renderQuestion();
+}
+function alertBox(msg) { $("dbinfo").textContent = msg; }
+
+function renderQuestion() {
+  const q = deck[idx];
+  current = { q, answers: shuffle(q.answers), checked: false };   // bei jeder Anzeige neu gemischt
+  $("pos").textContent = `Frage ${idx + 1} von ${deck.length}`;
+  $("chap").textContent = q.chapter;
+  $("barFill").style.width = (idx / deck.length * 100) + "%";
+  $("qText").textContent = q.question;
+  const k = q.correct_count ?? q.answers.filter(a => a.correct).length;
+  $("qHint").textContent = $("showCount").checked ? `Hinweis: ${k} Antworten sind richtig.` : "Wählen Sie alle zutreffenden Antworten.";
+  const box = $("opts"); box.innerHTML = ""; box.classList.remove("checked");
+  current.answers.forEach((a, i) => {
+    const el = document.createElement("label");
+    el.className = "opt";
+    el.innerHTML = `<input type="checkbox" data-i="${i}"><div class="t">${esc(a.text)}<div class="tag"></div></div>`;
+    el.querySelector("input").addEventListener("change", ev => {
+      el.classList.toggle("sel", ev.target.checked);
+      $("check").disabled = !box.querySelector("input:checked");
+    });
+    box.appendChild(el);
+  });
+  $("verdict").classList.add("hidden");
+  $("check").classList.remove("hidden"); $("check").disabled = true;
+  $("next").classList.add("hidden");
+}
+
+function check() {
+  if (current.checked) return; current.checked = true;
+  const box = $("opts"); box.classList.add("checked");
+  let allOk = true;
+  box.querySelectorAll(".opt").forEach(el => {
+    const inp = el.querySelector("input"), a = current.answers[+inp.dataset.i], sel = inp.checked;
+    inp.disabled = true; el.classList.remove("sel");
+    const tag = el.querySelector(".tag");
+    if (a.correct && sel)       { el.classList.add("right");  tag.textContent = "✓ richtig – gewählt"; }
+    else if (a.correct)         { el.classList.add("missed"); tag.textContent = "✓ richtig – nicht gewählt"; allOk = false; }
+    else if (sel)               { el.classList.add("wrong");  tag.textContent = "✗ falsch – gewählt"; allOk = false; }
+    else                        { el.classList.add("neutral"); tag.textContent = "✗ falsch"; }
+  });
+  record(current.q.id, allOk);
+  if (allOk) correctN++; else wrongIds.push(current.q.id);
+  const v = $("verdict"); v.className = "verdict " + (allOk ? "ok" : "bad");
+  v.textContent = allOk ? "Richtig! Alle zutreffenden Antworten gewählt." : "Leider nicht ganz richtig.";
+  $("check").classList.add("hidden"); $("next").classList.remove("hidden");
+  $("next").textContent = idx + 1 < deck.length ? "Weiter" : "Ergebnis anzeigen";
+  $("next").focus();
+}
+
+function next() { idx++; if (idx < deck.length) renderQuestion(); else finish(); }
+
+function finish() {
+  const answered = Math.min(deck.length, idx + (current && current.checked && idx < deck.length ? 1 : 0));
+  const pct = answered ? Math.round(correctN / answered * 100) : 0;
+  $("score").textContent = pct + " %";
+  $("scoreTxt").textContent = `${correctN} von ${answered} beantworteten Fragen vollständig richtig.`;
+  const wrong = DB.questions.filter(q => wrongIds.includes(q.id));
+  $("wrongBox").innerHTML = wrong.length
+    ? "<p><b>Zum Wiederholen:</b></p><ul class='list'>" + wrong.map(q => `<li>${esc(q.question)} <span class='muted'>(${esc(q.chapter)})</span></li>`).join("") + "</ul>"
+    : "<p>Alles richtig – sehr gut! 🎉</p>";
+  $("retryWrong").classList.toggle("hidden", !wrong.length);
+  show("result");
+}
+
+$("go").onclick = () => start();
+$("check").onclick = check;
+$("next").onclick = next;
+$("quit").onclick = () => { if (idx > 0 || current?.checked) finish(); else { show("start"); renderStats(); } };
+$("retryWrong").onclick = () => start(wrongIds.slice());
+$("home").onclick = () => { show("start"); renderStats(); };
+$("reset").onclick = () => { try { localStorage.removeItem(STORE_KEY); } catch (e) {} renderStats(); };
+</script>
+</body>
+</html>
